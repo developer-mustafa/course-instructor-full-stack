@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="700" viewBox="0 0 560 700">
+  <rect width="560" height="700" rx="28" fill="#edf3f7"/>
+  <rect x="40" y="40" width="480" height="620" rx="22" fill="#fff" stroke="#102c54" stroke-width="8"/>
+  <circle cx="280" cy="170" r="85" fill="#ffd43b"/>
+  <path d="M255 138h50v64h-50z" fill="#102c54"/><path d="M280 112l18 31h-36z" fill="#102c54"/>
+  <text x="280" y="310" text-anchor="middle" font-family="Georgia" font-size="34" font-weight="700" fill="#102c54">ELT CERTIFICATE</text>
+  <g font-family="Arial" font-size="19" fill="#43566d"><text x="280" y="370" text-anchor="middle">Lesson planning</text><text x="280" y="410" text-anchor="middle">Classroom management</text><text x="280" y="450" text-anchor="middle">Assessment &amp; methodology</text></g>
+  <rect x="120" y="530" width="320" height="54" rx="27" fill="#1769aa"/><text x="280" y="565" text-anchor="middle" font-family="Arial" font-weight="700" font-size="22" fill="#fff">TEACH WITH CONFIDENCE</text>
+</svg>

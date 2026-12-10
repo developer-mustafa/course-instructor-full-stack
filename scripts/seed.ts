@@ -30,6 +30,27 @@ async function seed() {
     ]).onConflictDoNothing();
     const category=await tx.query.courseCategories.findFirst({where:eq(courseCategories.slug,"hsc-english")});
     if(!category) throw new Error("HSC category not found");
+    const extraCourses = [
+      {slug:"spoken-english-communication-course",title:"Spoken English & Communication",category:"spoken-english",description:"Build clear pronunciation, confident conversation, presentation skills and fluent daily communication.",coverUrl:"/media/spoken-english.svg",duration:"3 months",totalMarks:100,totalClasses:36,mode:"HYBRID",amount:360000,installment:120000},
+      {slug:"english-grammar-master-course",title:"English Grammar Master Course",category:"grammar-solution",description:"Master parts of speech, tense, sentence structure, transformation and practical grammar through guided practice.",coverUrl:"/media/grammar-master.svg",duration:"3 months",totalMarks:100,totalClasses:40,mode:"HYBRID",amount:300000,installment:100000},
+      {slug:"english-language-teaching-certificate",title:"English Language Teaching Certificate",category:"elt",description:"Develop lesson planning, classroom management, learner assessment and effective English teaching methodology.",coverUrl:"/media/elt-certificate.svg",duration:"4 months",totalMarks:200,totalClasses:48,mode:"HYBRID",amount:450000,installment:150000},
+      {slug:"academic-writing-course",title:"Academic English & Writing",category:"academic-english",description:"Improve academic vocabulary, paragraph structure, essay writing, summary and formal presentation skills.",coverUrl:"/media/academic-writing.svg",duration:"2 months",totalMarks:100,totalClasses:24,mode:"ONLINE",amount:240000,installment:null},
+      {slug:"job-interview-professional-english",title:"Job Interview & Professional English",category:"professional-english",description:"Prepare for interviews, professional emails, workplace communication, CV writing and confident public speaking.",coverUrl:"/media/professional-english.svg",duration:"2 months",totalMarks:100,totalClasses:20,mode:"OFFLINE",amount:280000,installment:null},
+    ] as const;
+    for(const item of extraCourses){
+      const courseCategory=await tx.query.courseCategories.findFirst({where:eq(courseCategories.slug,item.category)});
+      if(!courseCategory) continue;
+      const [extra]=await tx.insert(courses).values({
+        categoryId:courseCategory.id,title:item.title,slug:item.slug,description:item.description,coverUrl:item.coverUrl,
+        duration:item.duration,totalMarks:item.totalMarks,totalClasses:item.totalClasses,
+        mode:item.mode,status:"PUBLISHED",capacity:60,
+      }).onConflictDoNothing({target:courses.slug}).returning({id:courses.id});
+      if(!extra) continue;
+      await tx.insert(coursePricing).values({courseId:extra.id,amount:item.amount,installmentAmount:item.installment});
+      await tx.insert(courseFeatures).values([
+        "Structured lesson plan","Practical exercises","Regular assessment","Class-based practice","Course completion guidance",
+      ].map(title=>({title,courseId:extra.id})));
+    }
     const [course]=await tx.insert(courses).values({
       categoryId:category.id,title:"HSC English Crush Course 2026",slug:"hsc-english-crush-course-2026",
       description:"Prepare for both HSC English papers with 30+ first-paper classes in reading and writing and 35+ second-paper classes in grammar and writing. Practise with theory and exercise sheets in each class, board questions, and exam-oriented suggestions.",

@@ -133,8 +133,12 @@ export function LanguageToggle() {
     queueMicrotask(() => setLanguage(initial));
     translatePage(initial);
     observer.current = new MutationObserver(() => {
+      observer.current?.disconnect();
       const current: Language = window.localStorage.getItem("language") === "bn" ? "bn" : "en";
       translatePage(current);
+      window.requestAnimationFrame(() => {
+        observer.current?.observe(document.body, { childList: true, subtree: true, characterData: true });
+      });
     });
     observer.current.observe(document.body, { childList: true, subtree: true, characterData: true });
     return () => observer.current?.disconnect();
@@ -144,7 +148,11 @@ export function LanguageToggle() {
     const next: Language = language === "en" ? "bn" : "en";
     setLanguage(next);
     window.localStorage.setItem("language", next);
+    observer.current?.disconnect();
     translatePage(next);
+    window.requestAnimationFrame(() => {
+      observer.current?.observe(document.body, { childList: true, subtree: true, characterData: true });
+    });
   }
 
   return (

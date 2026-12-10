@@ -723,3 +723,283 @@
   background: #234d73 !important;
   color: #fff !important;
 }
+
+.catalogHeading p {
+  margin: 0 0 .35rem;
+  color: #a97808;
+  font-size: .78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+
+.catalogHeading > span {
+  display: block;
+  margin-top: .25rem;
+  color: #63778b;
+}
+
+.carouselShell {
+  position: relative;
+  width: calc(100% + 1.5rem);
+  margin-left: -.75rem;
+  padding: 1rem 0 3.5rem;
+  perspective: 1400px;
+}
+
+.courseCarousel {
+  width: 100%;
+  padding: 1.25rem 0 3.2rem;
+}
+
+.carouselSlide {
+  height: auto;
+  display: flex;
+  align-items: stretch;
+}
+
+.carouselCard {
+  width: 100%;
+  min-height: 520px;
+  display: grid;
+  grid-template-rows: 250px 1fr;
+  overflow: hidden;
+  border: 1px solid #d8e2e9;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 18px 45px #102c5418;
+  transform-style: preserve-3d;
+  transition: transform .45s ease, box-shadow .45s ease, border-color .45s ease;
+}
+
+.carouselSlide:hover .carouselCard,
+.carouselSlide:focus-within .carouselCard {
+  border-color: #b9c9d6;
+  box-shadow: 0 24px 55px #102c5427;
+  transform: translateY(-8px) rotateX(1deg);
+}
+
+.carouselVisual {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: linear-gradient(145deg, #edf3f7, #dfe9f0);
+}
+
+.carouselVisual img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  transition: transform .7s cubic-bezier(.2,.75,.25,1);
+}
+
+.carouselSlide:hover .carouselVisual img {
+  transform: scale(1.045);
+}
+
+.carouselFallback {
+  display: grid;
+  place-items: center;
+  gap: .6rem;
+  color: #fff;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #102c54, #1769aa);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.carouselContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.35rem 1.45rem 1.45rem;
+}
+
+.carouselMode {
+  margin: 0 0 .45rem;
+  color: #2d668e;
+  font-size: .75rem;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+.carouselContent h2 {
+  min-height: 2.3em;
+  margin: 0;
+  color: #102c54;
+  font-family: inherit;
+  font-size: clamp(1.45rem, 2.3vw, 2rem);
+  line-height: 1.13;
+  text-wrap: balance;
+}
+
+.carouselDescription {
+  display: -webkit-box;
+  overflow: hidden;
+  min-height: 4.8em;
+  margin: .7rem 0;
+  color: #63758a;
+  line-height: 1.6;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.carouselFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem .8rem;
+  width: 100%;
+  margin: .2rem 0 .8rem;
+  padding: .7rem 0;
+  border-top: 1px solid #edf1f4;
+  border-bottom: 1px solid #edf1f4;
+  list-style: none;
+}
+
+.carouselFacts li {
+  display: inline-flex;
+  align-items: center;
+  gap: .32rem;
+  color: #294760;
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+.carouselFacts svg { color: #2d668e; }
+
+.carouselFee {
+  display: flex;
+  align-items: baseline;
+  gap: .45rem;
+  margin: 0 0 .8rem;
+  color: #718195;
+  font-size: .78rem;
+}
+
+.carouselFee strong {
+  color: #102c54;
+  font-size: 1.35rem;
+}
+
+.carouselAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 44px;
+  margin-top: auto;
+  padding: .68rem 1rem;
+  border-radius: .55rem;
+  background: #102c54;
+  color: #fff !important;
+  font-size: .88rem;
+  font-weight: 800;
+}
+
+.carouselAction:hover {
+  background: #184874;
+}
+
+.courseCarousel :global(.swiper-button-prev),
+.courseCarousel :global(.swiper-button-next) {
+  width: 44px;
+  height: 44px;
+  margin-top: 1.5rem;
+  border: 1px solid #d4dee7;
+  border-radius: 50%;
+  background: #fff;
+  color: #102c54;
+  box-shadow: 0 8px 20px #102c5414;
+}
+
+.courseCarousel :global(.swiper-button-prev::after),
+.courseCarousel :global(.swiper-button-next::after) {
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.courseCarousel :global(.swiper-pagination) {
+  bottom: 0;
+}
+
+.courseCarousel :global(.swiper-pagination-bullet) {
+  background: #8da0b2;
+  opacity: 1;
+}
+
+.courseCarousel :global(.swiper-pagination-bullet-active) {
+  width: 22px;
+  border-radius: 999px;
+  background: #1769aa;
+}
+
+:global(:root[data-theme="dark"]) .catalogHeading > span,
+:global(:root[data-theme="dark"]) .carouselDescription,
+:global(:root[data-theme="dark"]) .carouselFee {
+  color: #aebcd0;
+}
+
+:global(:root[data-theme="dark"]) .catalogHeading p,
+:global(:root[data-theme="dark"]) .carouselMode {
+  color: #d3b35a;
+}
+
+:global(:root[data-theme="dark"]) .carouselCard {
+  border-color: #2a3a50;
+  background: #111b2b;
+  box-shadow: none;
+}
+
+:global(:root[data-theme="dark"]) .carouselVisual {
+  background: #172438;
+}
+
+:global(:root[data-theme="dark"]) .carouselContent h2,
+:global(:root[data-theme="dark"]) .carouselFee strong,
+:global(:root[data-theme="dark"]) .carouselFacts li {
+  color: #eef6ff;
+}
+
+:global(:root[data-theme="dark"]) .carouselFacts {
+  border-color: #2a3a50;
+}
+
+:global(:root[data-theme="dark"]) .carouselAction,
+:global(:root[data-theme="dark"]) .courseCarousel :global(.swiper-button-prev),
+:global(:root[data-theme="dark"]) .courseCarousel :global(.swiper-button-next) {
+  border-color: #35475e;
+  background: #234d73;
+  color: #fff !important;
+}
+
+@media (max-width: 680px) {
+  .carouselShell { width: 100%; margin-left: 0; }
+  .carouselShell { padding-bottom: 3.25rem; }
+  .courseCarousel {
+    margin-inline: 0;
+    padding: .65rem 0 3.25rem;
+  }
+  .carouselCard { min-height: 490px; border-radius: 1rem; }
+  .carouselVisual,
+  .carouselVisual img { height: 205px; }
+  .carouselContent { padding: 1.1rem 1.1rem 1.2rem; }
+  .carouselContent h2 { min-height: 0; }
+  .carouselDescription { min-height: 4.5em; }
+  .carouselFacts { gap: .35rem .65rem; }
+  .carouselFacts li { font-size: .74rem; }
+  .carouselAction { width: 100%; }
+  .courseCarousel :global(.swiper-button-prev),
+  .courseCarousel :global(.swiper-button-next) {
+    width: 38px;
+    height: 38px;
+    top: auto;
+    bottom: 4px;
+    margin: 0;
+  }
+  .courseCarousel :global(.swiper-button-prev) { left: calc(50% - 58px); }
+  .courseCarousel :global(.swiper-button-next) { right: calc(50% - 58px); }
+  .courseCarousel :global(.swiper-pagination) { bottom: 12px; }
+}

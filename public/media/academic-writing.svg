@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="700" viewBox="0 0 560 700">
+  <rect width="560" height="700" rx="28" fill="#dce9ef"/>
+  <rect x="70" y="55" width="420" height="590" rx="18" fill="#fff"/>
+  <rect x="70" y="55" width="420" height="125" rx="18" fill="#1769aa"/>
+  <text x="280" y="122" text-anchor="middle" font-family="Georgia" font-size="35" font-weight="700" fill="#fff">ACADEMIC ENGLISH</text>
+  <g font-family="Arial" fill="#29405a"><text x="110" y="245" font-size="25" font-weight="700">Write with structure</text><line x1="110" y1="280" x2="450" y2="280" stroke="#b8c7d3" stroke-width="8"/><line x1="110" y1="330" x2="410" y2="330" stroke="#b8c7d3" stroke-width="8"/><line x1="110" y1="380" x2="430" y2="380" stroke="#b8c7d3" stroke-width="8"/><line x1="110" y1="430" x2="360" y2="430" stroke="#b8c7d3" stroke-width="8"/></g>
+  <rect x="110" y="510" width="340" height="72" rx="10" fill="#ffd43b"/><text x="280" y="555" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#102c54">ESSAY • SUMMARY • REPORT</text>
+</svg>
