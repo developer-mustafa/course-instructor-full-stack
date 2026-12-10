@@ -11,7 +11,7 @@
 
 .catalogHeading h1,
 .courseTitle {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: inherit;
   color: #102c54;
   letter-spacing: -.045em;
 }
@@ -293,7 +293,7 @@
   margin: 0;
   max-width: 16ch;
   color: #102c54;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: inherit;
   font-size: clamp(2.35rem, 5vw, 4.5rem);
   font-weight: 700;
   line-height: 1.02;
@@ -482,7 +482,7 @@
 .curriculumHero h1 {
   margin: .45rem 0 .65rem;
   color: #102c54;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: inherit;
   font-size: clamp(2.2rem, 4.8vw, 4rem);
   line-height: 1.04;
   letter-spacing: -.05em;
@@ -571,7 +571,7 @@
 .curriculumCard li:last-child { border-bottom: 0; }
 .topicNumber {
   color: #9ba9b7;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: inherit;
   font-size: .9rem;
 }
 
