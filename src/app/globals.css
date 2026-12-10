@@ -1,0 +1,608 @@
+@import "tailwindcss";
+:root { color-scheme: light; --navy: #102c54; --ink:#17243a; --blue:#1769aa; --gold:#ffd43b; --muted:#55657b; --border:#dce5ef; --paper:#f5f7fb; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--paper); font-family: "Segoe UI", system-ui, sans-serif; }
+a { text-decoration:none; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px solid #2474bf; outline-offset:3px; }
+.skip { position:absolute; top:-5rem; left:1rem; background:white; z-index:10; padding:.8rem; }
+.skip:focus { top:.5rem; }
+.wrap { width:min(1120px, calc(100% - 2.5rem)); margin-inline:auto; }
+.site-header { background:white; border-bottom:1px solid var(--border); }
+.top, .footer { display:flex; align-items:center; justify-content:space-between; gap:1.2rem; padding-block:1rem; }
+.brand { display:flex; align-items:center; gap:.65rem; color:var(--navy); font-size:.9rem; font-weight:800; letter-spacing:.04em; }
+.brand b { color:var(--blue); }
+.brand-icon { display:grid; place-items:center; width:42px; height:42px; border-radius:12px; color:var(--navy); background:var(--gold); }
+nav, .actions { display:flex; align-items:center; gap:1.2rem; flex-wrap:wrap; }
+nav a:hover { text-decoration:underline; }
+.button { display:inline-flex; align-items:center; justify-content:center; gap:.55rem; padding:.7rem 1.05rem; border-radius:.55rem; font-weight:700; min-height:44px; cursor:pointer; }
+.primary { background:var(--navy); color:white; }
+.gold { background:var(--gold); color:var(--ink); }
+.outline { border:1px solid var(--border); color:inherit; }
+.hero { background:radial-gradient(ellipse at 88% 32%, #245385 0, transparent 55%), #102c54; color:white; padding:clamp(3rem,8vw,7rem) 0; }
+.hero-grid { display:grid; grid-template-columns:1.55fr 1fr; align-items:center; gap:clamp(2rem,7vw,6rem); }
+.eyebrow { font-size:.8rem; font-weight:800; text-transform:uppercase; letter-spacing:.15em; color:var(--blue); }
+.hero .eyebrow { color:var(--gold); }
+h1,h2,h3 { font-weight:760; line-height:1.13; letter-spacing:-.035em; }
+h1 { font-size:clamp(2.4rem,6.3vw,5rem); margin:.6rem 0 1rem; }
+h2 { font-size:clamp(1.6rem,3vw,2.45rem); margin-bottom:.7rem; }
+h3 { font-size:1.2rem; }
+p { line-height:1.65; }
+.hero p:not(.eyebrow) { color:#dceafa; max-width:42rem; font-size:1.12rem; }
+.actions { margin-top:1.5rem; }
+.hero-aside { padding:1.75rem; border:1px solid #6583a1; background:#ffffff0d; border-radius:1rem; }
+.hero-aside svg { color:var(--gold); margin-bottom:1rem; }
+.hero-aside h2 { font-size:1.75rem; }
+.section { padding:clamp(2.2rem,5vw,4.8rem) 0; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:1rem; margin-top:1.4rem; }
+.panel { border:1px solid var(--border); border-radius:.9rem; background:white; padding:1.4rem; }
+.panel p, .muted { color:var(--muted); }
+.panel p { margin:.55rem 0; }
+.panel a:not(.button) { color:var(--blue); font-weight:700; }
+.page-title { font-size:clamp(2rem,5vw,3.5rem); }
+.narrow { max-width:650px; }
+.auth-card { max-width:510px; margin-inline:auto; }
+form { display:grid; gap:1rem; }
+label { display:grid; gap:.35rem; font-weight:650; }
+input, select, textarea { background:white; border:1px solid #aab9cb; border-radius:.45rem; padding:.65rem .75rem; color:var(--ink); min-width:0; }
+footer { background:#fff; border-top:1px solid var(--border); padding-block:1rem; }
+footer p { color:var(--muted); }
+.workspace { min-height:50vh; }
+@media (max-width:760px) { .top { flex-wrap:wrap; } .top nav { order:3; width:100%; } .hero-grid { grid-template-columns:1fr; } .footer { align-items:start; flex-direction:column; } }
+
+.workspace-header { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+.workspace-grid { display:grid; grid-template-columns:210px minmax(0, 1fr); align-items:start; gap:1.3rem; }
+.workspace-grid aside nav { align-items:stretch; flex-direction:column; gap:.8rem; }
+.workspace-body > .panel { margin-block:.8rem; }
+@media(max-width:760px) { .workspace-grid { grid-template-columns:1fr; } .workspace-grid aside nav { flex-direction:row; } }
+
+.schedule-filter { grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); align-items:end; }
+
+.metrics { grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); }
+.metrics strong { color:var(--navy); font-size:1.55rem; font-weight:800; }
+
+.header-actions {
+  display:flex;
+  align-items:center;
+  gap:.65rem;
+}
+
+.theme-toggle {
+  width:58px;
+  height:44px;
+  display:grid;
+  place-items:center;
+  border:0;
+  border-radius:999px;
+  background:transparent;
+  cursor:pointer;
+}
+
+.theme-track {
+  position:relative;
+  display:block;
+  width:54px;
+  height:30px;
+  border:1px solid var(--border);
+  border-radius:999px;
+  background:#edf3f8;
+  box-shadow:inset 0 1px 3px #102c5414;
+  transition:.22s ease;
+}
+
+.theme-thumb {
+  position:absolute;
+  left:3px;
+  top:3px;
+  width:22px;
+  height:22px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  color:#8a6800;
+  background:var(--gold);
+  box-shadow:0 2px 8px #102c5433;
+  transition:.22s ease;
+}
+
+:root[data-theme="dark"] {
+  color-scheme:dark;
+  --navy:#dbeafe;
+  --ink:#e8eef6;
+  --blue:#70b7ef;
+  --gold:#f2c94c;
+  --muted:#9daac0;
+  --border:#2a3a50;
+  --paper:#0b1220;
+}
+
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] .page,
+:root[data-theme="dark"] .coursePage,
+:root[data-theme="dark"] .curriculumPage,
+:root[data-theme="dark"] .site-header,
+:root[data-theme="dark"] footer,
+:root[data-theme="dark"] .panel,
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea {
+  background:#101827;
+  color:var(--ink);
+}
+
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] .page,
+:root[data-theme="dark"] .coursePage,
+:root[data-theme="dark"] .curriculumPage {
+  background:#0b1220;
+}
+
+:root[data-theme="dark"] .site-header,
+:root[data-theme="dark"] footer,
+:root[data-theme="dark"] .panel,
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .detailPanel,
+:root[data-theme="dark"] .courseHero,
+:root[data-theme="dark"] .featureItem,
+:root[data-theme="dark"] .curriculumPanel,
+:root[data-theme="dark"] .instructorPanel,
+:root[data-theme="dark"] .curriculumHero,
+:root[data-theme="dark"] .curriculumCard,
+:root[data-theme="dark"] .curriculumStats > div,
+:root[data-theme="dark"] .emptyCurriculum {
+  border-color:#2a3a50;
+  background:#111b2b;
+  box-shadow:none;
+}
+
+:root[data-theme="dark"] .brand,
+:root[data-theme="dark"] h1,
+:root[data-theme="dark"] h2,
+:root[data-theme="dark"] h3,
+:root[data-theme="dark"] .courseTitle,
+:root[data-theme="dark"] .courseOverview h1,
+:root[data-theme="dark"] .sectionHeading h2,
+:root[data-theme="dark"] .curriculumPanel h2,
+:root[data-theme="dark"] .curriculumHero h1,
+:root[data-theme="dark"] .curriculumCard header h2,
+:root[data-theme="dark"] .courseCard h3,
+:root[data-theme="dark"] .teaserCaption,
+:root[data-theme="dark"] .credential dt {
+  color:#eef6ff;
+}
+
+:root[data-theme="dark"] .primary,
+:root[data-theme="dark"] .curriculumFooter {
+  background:#234d73;
+  color:#fff;
+}
+
+:root[data-theme="dark"] .outline,
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea {
+  border-color:#35475e;
+  background:#111b2b;
+  color:#e8eef6;
+}
+
+:root[data-theme="dark"] .theme-track {
+  border-color:#3b4d64;
+  background:#1c2a3d;
+}
+
+:root[data-theme="dark"] .theme-thumb {
+  left:29px;
+  color:#dbeafe;
+  background:#315b82;
+}
+
+:root[data-theme="dark"] .coursePoster,
+:root[data-theme="dark"] .resourceIcon,
+:root[data-theme="dark"] .curriculumIcon {
+  background:#172438;
+}
+
+:root[data-theme="dark"] .courseDescription,
+:root[data-theme="dark"] .description,
+:root[data-theme="dark"] .featureItem,
+:root[data-theme="dark"] .curriculumCard li strong,
+:root[data-theme="dark"] .curriculumCard li small,
+:root[data-theme="dark"] .curriculumHero > div:first-child > p:last-child,
+:root[data-theme="dark"] .courseCard span,
+:root[data-theme="dark"] .credential dd {
+  color:#b6c3d3;
+}
+
+:root[data-theme="dark"] .heroFacts,
+:root[data-theme="dark"] .heroFacts li + li,
+:root[data-theme="dark"] .phoneLink,
+:root[data-theme="dark"] .curriculumCard > header,
+:root[data-theme="dark"] .curriculumCard li,
+:root[data-theme="dark"] .cardFoot,
+:root[data-theme="dark"] .credential {
+  border-color:#2a3a50;
+}
+
+:root[data-theme="dark"] .profileCopy {
+  background:linear-gradient(90deg,#111b2bf7,#111b2bdf 70%,#111b2b00);
+  color:#eef6ff;
+}
+
+:root[data-theme="dark"] .profileHero,
+:root[data-theme="dark"] .teaser,
+:root[data-theme="dark"] .courseCard {
+  background:#111b2b;
+  border-color:#2a3a50;
+}
+
+:root[data-theme="dark"] p,
+:root[data-theme="dark"] small,
+:root[data-theme="dark"] label,
+:root[data-theme="dark"] dt,
+:root[data-theme="dark"] dd,
+:root[data-theme="dark"] th,
+:root[data-theme="dark"] td {
+  color:#b7c4d4;
+}
+
+:root[data-theme="dark"] a {
+  color:#91c8ef;
+}
+
+:root[data-theme="dark"] .button.primary,
+:root[data-theme="dark"] .primary,
+:root[data-theme="dark"] .gold {
+  color:#102c54;
+}
+
+:root[data-theme="dark"] .button.primary {
+  color:#fff;
+}
+
+:root[data-theme="dark"] .hero {
+  background:radial-gradient(ellipse at 88% 32%, #1d3d64 0, transparent 55%), #0d1b2f;
+}
+
+:root[data-theme="dark"] .hero p:not(.eyebrow) {
+  color:#d0dfef;
+}
+
+:root[data-theme="dark"] .panel a:not(.button),
+:root[data-theme="dark"] .textLink,
+:root[data-theme="dark"] .back,
+:root[data-theme="dark"] .courseLink,
+:root[data-theme="dark"] .phoneLink,
+:root[data-theme="dark"] .instructorProfile,
+:root[data-theme="dark"] .profileLink {
+  color:#91c8ef;
+}
+
+:root[data-theme="dark"] table,
+:root[data-theme="dark"] table th,
+:root[data-theme="dark"] table td {
+  border-color:#2a3a50;
+  color:#b7c4d4;
+}
+
+:root[data-theme="dark"] .workspace-grid aside,
+:root[data-theme="dark"] .workspace-body,
+:root[data-theme="dark"] .workspace-header {
+  color:var(--ink);
+}
+
+:root[data-theme="dark"] .workspace-grid aside nav a {
+  color:#b7c4d4;
+  border-bottom:1px solid #26364a;
+  padding-block:.55rem;
+}
+
+:root[data-theme="dark"] .workspace-grid aside nav a:hover {
+  color:#91c8ef;
+}
+
+:root[data-theme="dark"] .metrics strong,
+:root[data-theme="dark"] .heroFacts strong,
+:root[data-theme="dark"] .curriculumStats strong,
+:root[data-theme="dark"] .phoneLink strong,
+:root[data-theme="dark"] .instructorProfile strong,
+:root[data-theme="dark"] .tuition strong,
+:root[data-theme="dark"] .tuition .onlyFee,
+:root[data-theme="dark"] .featureItem span {
+  color:#eef6ff;
+}
+
+:root[data-theme="dark"] .heroFacts small,
+:root[data-theme="dark"] .curriculumStats small,
+:root[data-theme="dark"] .phoneLink small,
+:root[data-theme="dark"] .instructorProfile small,
+:root[data-theme="dark"] .tuition p,
+:root[data-theme="dark"] .byline small,
+:root[data-theme="dark"] .curriculumPanel span,
+:root[data-theme="dark"] .courseOverview .mode,
+:root[data-theme="dark"] .courseLabel,
+:root[data-theme="dark"] .sectionHeading p {
+  color:#9fb2c7;
+}
+
+:root[data-theme="dark"] .recharts-cartesian-grid line {
+  stroke:#2a3a50;
+}
+
+:root[data-theme="dark"] .recharts-text,
+:root[data-theme="dark"] .recharts-tooltip-wrapper {
+  fill:#b7c4d4;
+  color:#b7c4d4;
+}
+
+:root[data-theme="dark"] .recharts-default-tooltip {
+  border-color:#35475e !important;
+  background:#111b2b !important;
+  color:#e8eef6 !important;
+}
+
+:root[data-theme="dark"] .adminDashboard {
+  color:#e8eef6;
+}
+
+:root[data-theme="dark"] .metric,
+:root[data-theme="dark"] .activityCard,
+:root[data-theme="dark"] .quickCard,
+:root[data-theme="dark"] .tableCard,
+:root[data-theme="dark"] .summaryItem,
+:root[data-theme="dark"] .activityAvatar,
+:root[data-theme="dark"] .metricIcon,
+:root[data-theme="dark"] .quickLink svg:first-child {
+  border-color:#2a3a50;
+  background:#111b2b;
+  color:#b7c4d4;
+}
+
+:root[data-theme="dark"] .dashboardHeader h2,
+:root[data-theme="dark"] .cardHeader h3,
+:root[data-theme="dark"] .metric strong,
+:root[data-theme="dark"] .activityRow strong,
+:root[data-theme="dark"] .summaryItem strong,
+:root[data-theme="dark"] .quickLink {
+  color:#eef6ff;
+}
+
+:root[data-theme="dark"] .metric > p,
+:root[data-theme="dark"] .activityRow span,
+:root[data-theme="dark"] .summaryItem span,
+:root[data-theme="dark"] .headerDate,
+:root[data-theme="dark"] .empty,
+:root[data-theme="dark"] .activityColumn h4,
+:root[data-theme="dark"] .dashboardHeader p {
+  color:#9fb2c7;
+}
+
+:root[data-theme="dark"] .cardHeader,
+:root[data-theme="dark"] .activityRow,
+:root[data-theme="dark"] .activityColumn + .activityColumn,
+:root[data-theme="dark"] .summaryItem,
+:root[data-theme="dark"] .quickLink:hover {
+  border-color:#2a3a50;
+  background:#111b2b;
+}
+
+/* Dark-mode component surfaces and contrast */
+:root[data-theme="dark"] {
+  --surface:#111b2b;
+  --surface-raised:#17243a;
+  --surface-soft:#1a2a40;
+  --text-strong:#eef6ff;
+  --text-normal:#d1dbea;
+  --text-muted:#9fb2c7;
+}
+
+:root[data-theme="dark"] .panel,
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .copy,
+:root[data-theme="dark"] .detailPanel,
+:root[data-theme="dark"] .courseHero,
+:root[data-theme="dark"] .curriculumPanel,
+:root[data-theme="dark"] .instructorPanel,
+:root[data-theme="dark"] .curriculumHero,
+:root[data-theme="dark"] .curriculumCard,
+:root[data-theme="dark"] .curriculumStats > div,
+:root[data-theme="dark"] .featureItem,
+:root[data-theme="dark"] .teaser,
+:root[data-theme="dark"] .teaserCaption,
+:root[data-theme="dark"] .courseCard,
+:root[data-theme="dark"] .profileHero,
+:root[data-theme="dark"] .hero-aside {
+  background:var(--surface) !important;
+  color:var(--text-normal) !important;
+  border-color:#2a3a50 !important;
+}
+
+:root[data-theme="dark"] .art,
+:root[data-theme="dark"] .coursePoster,
+:root[data-theme="dark"] .resourceIcon,
+:root[data-theme="dark"] .curriculumIcon,
+:root[data-theme="dark"] .metricIcon,
+:root[data-theme="dark"] .activityAvatar,
+:root[data-theme="dark"] .quickLink svg:first-child {
+  background:var(--surface-soft) !important;
+  color:#91c8ef !important;
+  border-color:#2a3a50;
+}
+
+:root[data-theme="dark"] .courseTitle,
+:root[data-theme="dark"] .courseOverview h1,
+:root[data-theme="dark"] .curriculumHero h1,
+:root[data-theme="dark"] .catalogHeading h1,
+:root[data-theme="dark"] .courseCard h3,
+:root[data-theme="dark"] .teaserCaption h2,
+:root[data-theme="dark"] .profileCopy h1,
+:root[data-theme="dark"] .detailPanel h2,
+:root[data-theme="dark"] .curriculumPanel h2,
+:root[data-theme="dark"] .curriculumCard h2,
+:root[data-theme="dark"] .curriculumCard h3,
+:root[data-theme="dark"] .sectionHeading h2,
+:root[data-theme="dark"] .card h2,
+:root[data-theme="dark"] .card h3,
+:root[data-theme="dark"] .panel h1,
+:root[data-theme="dark"] .panel h2,
+:root[data-theme="dark"] .panel h3,
+:root[data-theme="dark"] .instructorProfile strong,
+:root[data-theme="dark"] .byline strong,
+:root[data-theme="dark"] .tuition strong,
+:root[data-theme="dark"] .tuition .onlyFee {
+  color:var(--text-strong) !important;
+}
+
+:root[data-theme="dark"] .description,
+:root[data-theme="dark"] .courseDescription,
+:root[data-theme="dark"] .panel p,
+:root[data-theme="dark"] .panel li,
+:root[data-theme="dark"] .muted,
+:root[data-theme="dark"] .facts li,
+:root[data-theme="dark"] .tuition p,
+:root[data-theme="dark"] .byline small,
+:root[data-theme="dark"] .curriculumPanel span,
+:root[data-theme="dark"] .instructorProfile em,
+:root[data-theme="dark"] .courseCard p,
+:root[data-theme="dark"] .courseCard span,
+:root[data-theme="dark"] .teaser .teaserCaption p,
+:root[data-theme="dark"] .profileCopy p,
+:root[data-theme="dark"] .credential dd,
+:root[data-theme="dark"] .curriculumCard li strong,
+:root[data-theme="dark"] .curriculumCard li small,
+:root[data-theme="dark"] .curriculumHero > div:first-child > p:last-child,
+:root[data-theme="dark"] .curriculumStats small,
+:root[data-theme="dark"] .heroFacts small,
+:root[data-theme="dark"] .phoneLink small {
+  color:var(--text-muted) !important;
+}
+
+:root[data-theme="dark"] .courseLink,
+:root[data-theme="dark"] .profileLink,
+:root[data-theme="dark"] .textLink,
+:root[data-theme="dark"] .back,
+:root[data-theme="dark"] .phoneLink,
+:root[data-theme="dark"] .instructorProfile,
+:root[data-theme="dark"] .panel a:not(.button),
+:root[data-theme="dark"] .card a:not(.button) {
+  color:#91c8ef !important;
+}
+
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .copy,
+:root[data-theme="dark"] .cardFoot,
+:root[data-theme="dark"] .facts,
+:root[data-theme="dark"] .heroFacts,
+:root[data-theme="dark"] .heroFacts li + li,
+:root[data-theme="dark"] .phoneLink,
+:root[data-theme="dark"] .curriculumCard > header,
+:root[data-theme="dark"] .curriculumCard li,
+:root[data-theme="dark"] .cardFoot {
+  border-color:#2a3a50 !important;
+}
+
+:root[data-theme="dark"] .coursePage,
+:root[data-theme="dark"] .curriculumPage,
+:root[data-theme="dark"] .page {
+  background:#0b1220 !important;
+  color:var(--text-normal) !important;
+}
+
+:root[data-theme="dark"] .courseBack,
+:root[data-theme="dark"] .courseOverview .mode,
+:root[data-theme="dark"] .courseLabel,
+:root[data-theme="dark"] .sectionHeading p,
+:root[data-theme="dark"] .curriculumPanel p,
+:root[data-theme="dark"] .curriculumCard header p,
+:root[data-theme="dark"] .metricBadge {
+  color:#d3b35a !important;
+}
+
+:root[data-theme="dark"] .heroFacts strong,
+:root[data-theme="dark"] .curriculumStats strong,
+:root[data-theme="dark"] .phoneLink strong,
+:root[data-theme="dark"] .featureItem,
+:root[data-theme="dark"] .topicNumber,
+:root[data-theme="dark"] .curriculumCard li b,
+:root[data-theme="dark"] .curriculumCard li b span {
+  color:var(--text-normal) !important;
+}
+
+/* Final dark-theme overrides: keep module-owned surfaces and text readable */
+:root[data-theme="dark"] .teaser,
+:root[data-theme="dark"] .teaserCaption,
+:root[data-theme="dark"] .profileHero,
+:root[data-theme="dark"] .profileCopy,
+:root[data-theme="dark"] .courseCard,
+:root[data-theme="dark"] .copy,
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .art,
+:root[data-theme="dark"] .detailPanel,
+:root[data-theme="dark"] .curriculumCard,
+:root[data-theme="dark"] .curriculumPanel,
+:root[data-theme="dark"] .instructorPanel,
+:root[data-theme="dark"] .curriculumHero,
+:root[data-theme="dark"] .curriculumStats > div,
+:root[data-theme="dark"] .featureItem,
+:root[data-theme="dark"] .emptyCurriculum {
+  background:#111b2b !important;
+  border-color:#2a3a50 !important;
+  color:#d1dbea !important;
+  box-shadow:none !important;
+}
+
+:root[data-theme="dark"] .teaserCaption,
+:root[data-theme="dark"] .teaserCaption h2,
+:root[data-theme="dark"] .profileCopy,
+:root[data-theme="dark"] .profileCopy h1,
+:root[data-theme="dark"] .profileCopy p,
+:root[data-theme="dark"] .courseTitle,
+:root[data-theme="dark"] .courseTitle a,
+:root[data-theme="dark"] .courseOverview h1,
+:root[data-theme="dark"] .catalogHeading h1,
+:root[data-theme="dark"] .courseCard h3,
+:root[data-theme="dark"] .detailPanel h2,
+:root[data-theme="dark"] .curriculumPanel h2,
+:root[data-theme="dark"] .curriculumCard h2,
+:root[data-theme="dark"] .curriculumCard h3,
+:root[data-theme="dark"] .sectionHeading h2,
+:root[data-theme="dark"] .curriculumHero h1,
+:root[data-theme="dark"] .instructorProfile strong,
+:root[data-theme="dark"] .byline strong,
+:root[data-theme="dark"] .heroFacts strong,
+:root[data-theme="dark"] .curriculumStats strong,
+:root[data-theme="dark"] .tuition strong,
+:root[data-theme="dark"] .tuition .onlyFee {
+  color:#eef6ff !important;
+}
+
+:root[data-theme="dark"] .teaser .teaserCaption p,
+:root[data-theme="dark"] .profileCopy p:last-child,
+:root[data-theme="dark"] .description,
+:root[data-theme="dark"] .courseDescription,
+:root[data-theme="dark"] .facts li,
+:root[data-theme="dark"] .tuition p,
+:root[data-theme="dark"] .curriculumPanel span,
+:root[data-theme="dark"] .curriculumHero > div:first-child > p:last-child,
+:root[data-theme="dark"] .instructorProfile em,
+:root[data-theme="dark"] .instructorProfile small,
+:root[data-theme="dark"] .byline small,
+:root[data-theme="dark"] .phoneLink,
+:root[data-theme="dark"] .phoneLink small,
+:root[data-theme="dark"] .courseCard p,
+:root[data-theme="dark"] .courseCard span,
+:root[data-theme="dark"] .credential dd,
+:root[data-theme="dark"] .curriculumCard li strong,
+:root[data-theme="dark"] .curriculumCard li small,
+:root[data-theme="dark"] .heroFacts small,
+:root[data-theme="dark"] .curriculumStats small {
+  color:#aebcd0 !important;
+}
+
+:root[data-theme="dark"] .coursePoster {
+  background:#172438 !important;
+  border-color:#2a3a50 !important;
+}
+
+:root[data-theme="dark"] .profileCopy {
+  background:linear-gradient(90deg,#111b2bf7,#111b2bdf 70%,#111b2b00) !important;
+}

@@ -1,0 +1,279 @@
+.teaser {
+  background: white;
+  border-radius: 1rem;
+  overflow: hidden;
+  max-width: 21rem;
+  width: 100%;
+  justify-self: center;
+  box-shadow: 0 16px 40px #00152c44;
+}
+
+.portrait {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 1.2;
+  object-fit: cover;
+  object-position: center 28%;
+}
+
+.teaserCaption {
+  border-top: 4px solid var(--gold);
+  padding: 1rem 1.3rem 1.2rem;
+  color: var(--navy);
+}
+
+.teaserCaption h2 {
+  margin: 0;
+  font-size: 1.45rem;
+}
+
+.teaser .teaserCaption p {
+  color: var(--muted);
+  font-size: 1rem;
+  margin: .2rem 0 .55rem;
+  overflow-wrap: anywhere;
+}
+
+.profileLink {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-weight: 700;
+  color: var(--blue);
+  min-height: 2.75rem;
+}
+
+.profileLink:hover {
+  text-decoration: underline;
+}
+
+.profileHero {
+  position: relative;
+  isolation: isolate;
+  margin-top: clamp(1.5rem, 4vw, 3.5rem);
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: #eee6db;
+}
+
+.banner {
+  position: absolute;
+  z-index: -1;
+  object-fit: cover;
+  object-position: 75% 20%;
+}
+
+.profileCopy {
+  width: 57%;
+  min-height: clamp(19rem, 35vw, 27rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.5rem, 5vw, 4.5rem);
+  color: var(--navy);
+  background: linear-gradient(90deg, #f7f2ebf5, #f7f2ebdf 70%, #f7f2eb00);
+}
+
+.profileCopy h1 {
+  font-size: clamp(2.5rem, 5.8vw, 4.7rem);
+  line-height: 1.02;
+  max-width: 11ch;
+  margin: .55rem 0 1rem;
+}
+
+.profileCopy p:last-child {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 600;
+  max-width: 25rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.credentials {
+  margin: 0;
+  padding-block: clamp(2rem, 5vw, 4rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.credential {
+  border-top: 3px solid var(--navy);
+  padding: 1.25rem 1rem .75rem 0;
+  color: var(--ink);
+}
+
+.credential dt {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-size: 1.1rem;
+  font-weight: 750;
+  color: var(--navy);
+  margin-bottom: .7rem;
+}
+
+.credential dd {
+  margin: 0;
+  white-space: pre-line;
+  line-height: 1.75;
+}
+
+.courseSection {
+  padding: 0 0 clamp(3rem, 6vw, 5rem);
+}
+
+.courseHeading {
+  max-width: 42rem;
+  margin-bottom: 1.35rem;
+}
+
+.courseHeading h2 {
+  margin: .35rem 0 0;
+}
+
+.courseGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.courseCard {
+  position: relative;
+  min-height: 12.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 1px solid #d8e1e9;
+  border-radius: 1rem;
+  background: #fff;
+  padding: 1.35rem;
+  overflow: hidden;
+}
+
+.courseCard::after {
+  content: "";
+  position: absolute;
+  right: -2.5rem;
+  bottom: -2.5rem;
+  width: 7rem;
+  height: 7rem;
+  border-radius: 50%;
+  background: #ffd43b1f;
+}
+
+.courseCard > svg {
+  color: var(--blue);
+  margin-bottom: .8rem;
+}
+
+.courseCard p {
+  margin: 0 0 .25rem;
+  color: #62738a;
+  font-size: .78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.courseCard h3 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 1.35rem;
+}
+
+.courseCard span {
+  margin-top: .35rem;
+  color: #52647a;
+  line-height: 1.5;
+}
+
+.courseLink {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  margin-top: auto;
+  color: var(--blue);
+  font-weight: 750;
+}
+
+.courseLink:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+  .banner {
+    object-fit: cover;
+    object-position: 83% center;
+  }
+
+  .profileHero {
+    display: flex;
+    flex-direction: column;
+    padding-top: clamp(13rem, 56vw, 22rem);
+  }
+
+  .profileHero .banner {
+    height: clamp(13rem, 56vw, 22rem) !important;
+  }
+
+  .profileCopy {
+    width: 100%;
+    min-height: auto;
+    background: #f7f2eb;
+  }
+
+  .profileCopy h1 {
+    max-width: none;
+  }
+
+  .credentials {
+    grid-template-columns: 1fr;
+  }
+
+  .courseGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+:global(:root[data-theme="dark"]) .profileHero,
+:global(:root[data-theme="dark"]) .courseCard,
+:global(:root[data-theme="dark"]) .credential,
+:global(:root[data-theme="dark"]) .teaser,
+:global(:root[data-theme="dark"]) .teaserCaption {
+  background: #111b2b !important;
+  border-color: #2a3a50 !important;
+  color: #d1dbea !important;
+  box-shadow: none !important;
+}
+
+:global(:root[data-theme="dark"]) .profileCopy {
+  background: linear-gradient(90deg, #111b2bf7, #111b2bdf 70%, #111b2b00) !important;
+  color: #eef6ff !important;
+}
+
+:global(:root[data-theme="dark"]) .profileCopy h1,
+:global(:root[data-theme="dark"]) .credential dt,
+:global(:root[data-theme="dark"]) .courseHeading h2,
+:global(:root[data-theme="dark"]) .courseCard h3,
+:global(:root[data-theme="dark"]) .teaserCaption h2 {
+  color: #eef6ff !important;
+}
+
+:global(:root[data-theme="dark"]) .profileCopy p,
+:global(:root[data-theme="dark"]) .profileCopy p:last-child,
+:global(:root[data-theme="dark"]) .credential dd,
+:global(:root[data-theme="dark"]) .courseCard p,
+:global(:root[data-theme="dark"]) .courseCard span,
+:global(:root[data-theme="dark"]) .teaser .teaserCaption p {
+  color: #aebcd0 !important;
+}
+
+:global(:root[data-theme="dark"]) .profileLink,
+:global(:root[data-theme="dark"]) .courseLink,
+:global(:root[data-theme="dark"]) .courseCard > svg,
+:global(:root[data-theme="dark"]) .credential dt svg {
+  color: #91c8ef !important;
+}
