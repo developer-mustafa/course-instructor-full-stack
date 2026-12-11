@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { database } from "../src/db";
-import { courseCategories, courses, coursePricing, courseFeatures, curriculumSections, curriculumTopics, lessons } from "../src/db/schema";
+import { batches, courseCategories, courses, coursePricing, courseFeatures, curriculumSections, curriculumTopics, lessons } from "../src/db/schema";
 
 const curriculum = [
   { paper:"English 1st Paper", segment:"Reading", marks:60, lessons:[
@@ -77,6 +77,22 @@ async function seed() {
     await tx.insert(coursePricing).values({courseId:course.id,amount:650000,installmentAmount:null}).onConflictDoUpdate({
       target:coursePricing.courseId,set:{amount:650000,installmentAmount:null},
     });
+    const openingCourses=[
+      {slug:"hsc-english-crush-course-2026",name:"HSC English Grammar Crush 2026 - Opening Batch",code:"hsc-crush-2026"},
+      {slug:"ssc-english-crush-course-2026",name:"SSC English Grammar Crush 2026 - Opening Batch",code:"ssc-crush-2026"},
+      {slug:"hsc-complete-english-grammar-course-2027-2028",name:"HSC Complete English Grammar 2027/2028 - Opening Batch",code:"hsc-complete-2027-2028"},
+      {slug:"ssc-complete-english-grammar-course-2027-2028",name:"SSC Complete English Grammar 2027/2028 - Opening Batch",code:"ssc-complete-2027-2028"},
+    ];
+    for(const batchItem of openingCourses){
+      const openingCourse=await tx.query.courses.findFirst({where:eq(courses.slug,batchItem.slug)});
+      if(openingCourse){
+        await tx.insert(batches).values({
+          courseId:openingCourse.id,name:batchItem.name,code:batchItem.code,mode:"ONLINE",
+          startsOn:"2027-01-15",endsOn:"2027-05-15",capacity:100,status:"UPCOMING",admissionOpen:true,
+          location:"Online",routine:"Published in admission details",
+        }).onConflictDoNothing({target:batches.code});
+      }
+    }
     await tx.insert(courseFeatures).values(["Reading and writing techniques","Grammar solutions","Theory sheets","Exercise sheets","Board question practice","Exam-oriented suggestions","Basic to advanced learning"].map(title=>({title,courseId:course.id})));
     for (const [position, group] of curriculum.entries()) {
       const [section]=await tx.insert(curriculumSections).values({courseId:course.id,title:group.paper+" · "+group.segment,marks:group.marks,position:position+1}).returning({id:curriculumSections.id});

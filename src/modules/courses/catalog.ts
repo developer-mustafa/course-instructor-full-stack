@@ -22,7 +22,13 @@ export async function publicBatches() {
   return database().select({
     id: batches.id, courseId: courses.id, name: batches.name, startsOn: batches.startsOn, mode: batches.mode,
     location: batches.location, course: courses.title, slug: courses.slug,
-  }).from(batches).innerJoin(courses, eq(courses.id, batches.courseId))
+    duration: courses.duration, amount: coursePricing.amount, discountAmount: courses.discountAmount,
+    category: courseCategories.name, categorySlug: courseCategories.slug,
+    coverUrl: courses.coverUrl,
+  }).from(batches)
+    .innerJoin(courses, eq(batches.courseId, courses.id))
+    .innerJoin(courseCategories, eq(courses.categoryId, courseCategories.id))
+    .leftJoin(coursePricing, eq(courses.id, coursePricing.courseId))
     .where(and(eq(courses.status, "PUBLISHED"), eq(batches.admissionOpen, true), inArray(batches.status, ["UPCOMING", "ACTIVE"])))
     .orderBy(asc(batches.startsOn)).limit(100);
 }

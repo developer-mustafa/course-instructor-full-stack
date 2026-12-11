@@ -1,0 +1,176 @@
+.batchGroups {
+  display:grid;
+  gap:1.25rem;
+}
+
+.batchGroup {
+  overflow:hidden;
+  border:1px solid #dde6ee;
+  border-radius:1rem;
+  background:#fff;
+}
+
+.groupHeader {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  min-height:78px;
+  padding:.85rem 1.15rem;
+  border-bottom:1px solid #edf1f4;
+}
+
+.groupHeader p {
+  margin:0 0 .2rem;
+  color:#a97808;
+  font-size:.72rem;
+  font-weight:850;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+
+.groupHeader h2 {
+  margin:0;
+  color:#102c54;
+  font-size:clamp(1.15rem,2.2vw,1.55rem);
+}
+
+.groupHeader > span {
+  flex:0 0 auto;
+  padding:.38rem .65rem;
+  border-radius:999px;
+  background:#edf3f8;
+  color:#294760;
+  font-size:.75rem;
+  font-weight:800;
+}
+
+.batchGrid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.85rem;
+  padding:.85rem;
+}
+
+.batchCard {
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  min-height:260px;
+  padding:1rem;
+  border:1px solid #edf1f4;
+  border-radius:.85rem;
+  background:#fff;
+}
+
+.batchTop {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.5rem;
+}
+
+.batchBadge,
+.batchMode {
+  display:inline-flex;
+  align-items:center;
+  min-height:30px;
+  padding:.35rem .65rem;
+  border-radius:999px;
+  font-size:.72rem;
+  font-weight:850;
+}
+
+.batchBadge {
+  background:#102c54;
+  color:#fff;
+}
+
+.batchMode {
+  background:#edf3f8;
+  color:#2d668e;
+}
+
+.batchCard h3 {
+  margin:.8rem 0;
+  color:#102c54;
+  font-size:1.12rem;
+  line-height:1.35;
+  text-wrap:balance;
+}
+
+.batchFacts {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.45rem .65rem;
+  padding:.65rem 0;
+  border-top:1px solid #edf1f4;
+  border-bottom:1px solid #edf1f4;
+}
+
+.batchFacts span {
+  display:inline-flex;
+  align-items:center;
+  gap:.35rem;
+  color:#294760;
+  font-size:.76rem;
+}
+
+.batchFacts svg {
+  color:#2d668e;
+}
+
+.batchFee {
+  display:flex;
+  align-items:baseline;
+  gap:.45rem;
+  margin:.75rem 0;
+}
+
+.batchFee strong {
+  color:#102c54;
+  font-size:1.35rem;
+}
+
+.batchFee del,
+.batchFee span {
+  color:#718195;
+  font-size:.72rem;
+}
+
+.batchAction {
+  width:100%;
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin-top:auto;
+  border-radius:.55rem;
+  background:#102c54;
+  color:#fff !important;
+  font-size:.88rem;
+  font-weight:850;
+}
+
+.empty {
+  padding:1.25rem;
+  color:#718298;
+}
+
+@media (max-width:680px) {
+  .groupHeader {
+    align-items:flex-start;
+  }
+
+  .groupHeader h2 {
+    max-width:220px;
+  }
+
+  .batchGrid {
+    grid-template-columns:1fr;
+  }
+
+  .batchCard {
+    min-height:250px;
+  }
+}
