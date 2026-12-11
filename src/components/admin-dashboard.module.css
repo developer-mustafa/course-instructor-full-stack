@@ -42,7 +42,7 @@
 
 .metric {
   position: relative;
-  min-height: 128px;
+  min-height: 112px;
   padding: 1.1rem;
   overflow: hidden;
   border: 1px solid #dde6ee;
@@ -94,6 +94,7 @@
 .mainGrid {
   display: grid;
   grid-template-columns: 1.35fr .65fr;
+  align-items: start;
   gap: 1rem;
 }
 
@@ -117,7 +118,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 62px;
+  min-height: 56px;
   padding: .9rem 1.15rem;
   border-bottom: 1px solid #edf1f4;
 }
@@ -160,7 +161,7 @@
   grid-template-columns: 38px 1fr auto;
   align-items: center;
   gap: .65rem;
-  min-height: 62px;
+  min-height: 54px;
   border-bottom: 1px solid #edf1f4;
 }
 
@@ -220,16 +221,17 @@
 
 .quickList {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   padding: .45rem;
 }
 
 .quickLink {
   display: grid;
-  grid-template-columns: 38px 1fr 18px;
+  grid-template-columns: 34px 1fr 14px;
   align-items: center;
-  gap: .65rem;
-  min-height: 58px;
-  padding: .55rem .7rem;
+  gap: .45rem;
+  min-height: 52px;
+  padding: .45rem .5rem;
   border-radius: .65rem;
   color: #294760;
   font-size: .86rem;
@@ -242,9 +244,9 @@
 }
 
 .quickLink svg:first-child {
-  width: 38px;
-  height: 38px;
-  padding: 9px;
+  width: 34px;
+  height: 34px;
+  padding: 8px;
   border-radius: .65rem;
   color: #2d668e;
   background: #edf3f8;
@@ -266,7 +268,7 @@
 }
 
 .summaryItem {
-  min-height: 82px;
+  min-height: 74px;
   padding: .85rem;
   border: 1px solid #edf1f4;
   border-radius: .75rem;
@@ -283,6 +285,119 @@
   font-size: .86rem;
 }
 
+.catalogHeader {
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:1rem;
+  margin-bottom:.35rem;
+}
+
+.catalogHeader p,
+.cardHeader p {
+  margin:0 0 .25rem;
+  color:#7b8da1;
+  font-size:.72rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+
+.catalogHeader h2 {
+  margin:0;
+  color:#102c54;
+  font-size:clamp(1.5rem,2.8vw,2.2rem);
+}
+
+.catalogSummary {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:.75rem;
+  margin:.25rem 0 1rem;
+}
+
+.catalogSummary article {
+  min-height:82px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:.85rem 1rem;
+  border:1px solid #dde6ee;
+  border-radius:.85rem;
+  background:#fff;
+}
+
+.catalogSummary strong {
+  color:#102c54;
+  font-size:1.55rem;
+  line-height:1;
+}
+
+.catalogSummary span {
+  margin-top:.45rem;
+  color:#718298;
+  font-size:.78rem;
+  font-weight:700;
+}
+
+.catalogCourses {
+  margin-bottom:1rem;
+  border:1px solid #dde6ee;
+  border-radius:1rem;
+  background:#fff;
+  overflow:hidden;
+}
+
+.catalogCourseGrid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.65rem;
+  padding:.85rem;
+}
+
+.catalogCourse {
+  min-width:0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.8rem;
+  min-height:76px;
+  padding:.75rem;
+  border:1px solid #edf1f4;
+  border-radius:.75rem;
+}
+
+.catalogCourse h4 {
+  margin:.25rem 0 0;
+  overflow:hidden;
+  color:#294760;
+  font-size:.88rem;
+  line-height:1.35;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.courseCategory {
+  color:#7b8da1;
+  font-size:.68rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+}
+
+.catalogCourseMeta {
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  gap:.45rem;
+}
+
+.catalogCourseMeta a {
+  color:#27658e;
+  font-size:.78rem;
+  font-weight:800;
+}
+
 @media (max-width: 980px) {
   .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mainGrid { grid-template-columns: 1fr; }
@@ -295,6 +410,10 @@
   .activityGrid { grid-template-columns: 1fr; }
   .activityColumn + .activityColumn { border-left: 0; border-top: 1px solid #edf1f4; }
   .bottomGrid { grid-template-columns: 1fr; }
+  .quickList { grid-template-columns: 1fr; }
+  .catalogHeader { align-items:flex-start; flex-direction:column; }
+  .catalogSummary { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .catalogCourseGrid { grid-template-columns:1fr; }
 }
 
 :global(:root[data-theme="dark"]) .dashboardHeader h2,
@@ -341,4 +460,24 @@
 
 :global(:root[data-theme="dark"]) .quickLink:hover {
   background: #1a2a40;
+}
+
+:global(:root[data-theme="dark"]) .catalogHeader h2,
+:global(:root[data-theme="dark"]) .catalogSummary strong,
+:global(:root[data-theme="dark"]) .catalogCourse h4 {
+  color:#eef6ff;
+}
+
+:global(:root[data-theme="dark"]) .catalogHeader p,
+:global(:root[data-theme="dark"]) .catalogSummary span,
+:global(:root[data-theme="dark"]) .courseCategory,
+:global(:root[data-theme="dark"]) .cardHeader p {
+  color:#9fb2c7;
+}
+
+:global(:root[data-theme="dark"]) .catalogSummary article,
+:global(:root[data-theme="dark"]) .catalogCourses,
+:global(:root[data-theme="dark"]) .catalogCourse {
+  border-color:#2a3a50;
+  background:#111b2b;
 }

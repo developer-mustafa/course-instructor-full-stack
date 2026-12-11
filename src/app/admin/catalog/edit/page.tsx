@@ -17,8 +17,12 @@ export default async function Page({searchParams}:{searchParams:Promise<{message
   return <><h2>Edit catalog records</h2><Message message={message}/><h3>Courses</h3><div className="grid">
     {courses.map(({courses:row,course_pricing:price})=><RecordEditor key={row.id} kind="course" id={row.id} title={row.title}>
       <Input name="title" label="Title" value={row.title}/><Input name="slug" label="URL slug" value={row.slug}/><label>Description<textarea name="description" defaultValue={row.description} required/></label>
+      <label>Publishing status<select name="status" defaultValue={row.status}><option value="DRAFT">Draft</option><option value="PUBLISHED">Published</option><option value="CLOSED">Closed</option><option value="ARCHIVED">Archived</option></select></label>
       <Input name="duration" label="Duration" value={row.duration}/><Input name="totalMarks" label="Total marks" value={row.totalMarks} type="number"/><Input name="totalClasses" label="Total classes" value={row.totalClasses} type="number"/>
       <Input name="capacity" label="Capacity" value={row.capacity} type="number"/><Input name="amount" label="Fee in BDT" value={(price?.amount??0)/100} type="number"/><Input name="installmentAmount" label="Installment reference in BDT" value={price?.installmentAmount?price.installmentAmount/100:""} type="number" required={false}/>
+      <Input name="discountAmount" label="Offer discount in BDT" value={row.discountAmount?row.discountAmount/100:""} type="number" required={false}/>
+      <Input name="offerExpiresAt" label="Offer valid until" value={row.offerExpiresAt?new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Dhaka"}).format(row.offerExpiresAt):""} type="date" required={false}/>
+      <Input name="whatsappUrl" label="WhatsApp join / offer link" value={row.whatsappUrl??""} type="url" required={false}/>
       <Input name="deadline" label="Admission deadline in Dhaka" value={row.deadline?new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Dhaka"}).format(row.deadline):""} type="date" required={false}/><Input name="coverUrl" label="Cover image (HTTPS URL or /media/ path)" value={row.coverUrl??""} required={false}/>
     </RecordEditor>)}</div>
     <h3 className="mt-6">Batches</h3><div className="grid">{batches.map(row=><RecordEditor key={row.id} kind="batch" id={row.id} title={row.name}>

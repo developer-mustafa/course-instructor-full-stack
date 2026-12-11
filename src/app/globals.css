@@ -132,10 +132,23 @@ footer p { color:var(--muted); }
 }
 
 .workspace-header { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
-.workspace-grid { display:grid; grid-template-columns:210px minmax(0, 1fr); align-items:start; gap:1.3rem; }
-.workspace-grid aside nav { align-items:stretch; flex-direction:column; gap:.8rem; }
+.workspaceTitle { display:flex; align-items:center; gap:.65rem; }
+.workspaceMenu { display:none; width:42px; height:42px; place-items:center; border:1px solid var(--border); border-radius:.65rem; background:#fff; color:var(--navy); }
+.workspace-grid { display:grid; grid-template-columns:220px minmax(0, 1fr); align-items:start; gap:1.3rem; }
+.workspaceSidebar { position:sticky; top:1rem; padding:.65rem; }
+.workspace-grid aside nav { align-items:stretch; flex-direction:column; gap:.28rem; }
+.workspace-grid aside nav a { display:flex; align-items:center; gap:.65rem; min-height:44px; padding:.62rem .72rem; border-radius:.65rem; color:#4d6075; font-size:.86rem; font-weight:750; }
+.workspace-grid aside nav a:hover { background:#f1f5f9; text-decoration:none; }
+.workspaceLinkActive { background:#eaf2f8; color:#1769aa !important; box-shadow:inset 3px 0 #1769aa; }
 .workspace-body > .panel { margin-block:.8rem; }
-@media(max-width:760px) { .workspace-grid { grid-template-columns:1fr; } .workspace-grid aside nav { flex-direction:row; } }
+@media(max-width:760px) {
+  .workspaceMenu { display:grid; }
+  .workspace-grid { grid-template-columns:1fr; }
+  .workspaceSidebar { display:none; position:static; width:100%; }
+  .workspaceMenuOpen .workspaceSidebar { display:block; }
+  .workspace-grid aside nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .workspace-grid aside nav a { font-size:.8rem; }
+}
 
 .schedule-filter { grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); align-items:end; }
 
@@ -420,6 +433,12 @@ html[lang="bn"] label {
 
 :root[data-theme="dark"] .workspace-grid aside nav a:hover {
   color:#91c8ef;
+}
+
+:root[data-theme="dark"] .workspaceLinkActive {
+  background:#1a2a40;
+  color:#91c8ef !important;
+  box-shadow:inset 3px 0 #91c8ef;
 }
 
 :root[data-theme="dark"] .metrics strong,

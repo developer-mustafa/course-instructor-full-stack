@@ -884,6 +884,11 @@
   font-size: 1.35rem;
 }
 
+.carouselFee del {
+  color: #8a99a8;
+  font-size: .78rem;
+}
+
 .carouselAction {
   display: inline-flex;
   align-items: center;
@@ -901,6 +906,214 @@
 
 .carouselAction:hover {
   background: #184874;
+}
+
+.categoryTabs {
+  display: flex;
+  gap: .55rem;
+  margin-bottom: .8rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.categoryTab,
+.categoryTabActive {
+  flex: 0 0 auto;
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .55rem .85rem;
+  border: 1px solid #d4dee7;
+  border-radius: 999px;
+  background: #fff;
+  color: #294760;
+  cursor: pointer;
+  font-size: .82rem;
+  font-weight: 800;
+}
+
+.categoryTab span,
+.categoryTabActive span {
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #edf3f7;
+  font-size: .72rem;
+}
+
+.categoryTabActive {
+  border-color: #1769aa;
+  background: #1769aa;
+  color: #fff;
+}
+
+.categoryTabActive span {
+  background: #fff;
+  color: #1769aa;
+}
+
+.carouselActions {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: .45rem;
+  margin-top: auto;
+}
+
+.carouselActions > :only-child {
+  width: 100%;
+}
+
+.whatsappAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  min-height: 42px;
+  padding: .55rem .8rem;
+  border: 1px solid #1faa59;
+  border-radius: .55rem;
+  background: #eaf8ef;
+  color: #116d38 !important;
+  font-size: .82rem;
+  font-weight: 850;
+  text-align: center;
+}
+
+.whatsappAction span {
+  font-size: .72rem;
+  opacity: .75;
+}
+
+.offerText {
+  margin: -.15rem 0 .4rem;
+  color: #9a6500;
+  font-size: .72rem;
+  font-weight: 800;
+}
+
+@media (min-width: 981px) and (min-height: 700px) {
+  .page {
+    padding: 1.1rem 0 .8rem;
+  }
+
+  .catalogHeading {
+    margin-bottom: .65rem;
+    padding-bottom: .55rem;
+  }
+
+  .catalogHeading h1 {
+    font-size: clamp(2.5rem, 3.8vw, 3.25rem);
+  }
+
+  .catalogHeading > span {
+    margin-top: .1rem;
+  }
+
+  .carouselShell {
+    padding: 0 0 2.8rem;
+  }
+
+  .courseCarousel {
+    padding: .65rem 0 2.7rem;
+  }
+
+  .carouselCard {
+    min-height: 390px;
+    grid-template-columns: 42% 58%;
+    grid-template-rows: minmax(390px, 1fr);
+  }
+
+  .professionalCard {
+    min-height: 430px;
+    grid-template-columns: 58% 42%;
+    grid-template-rows: minmax(430px, 1fr);
+  }
+
+  .professionalCard .carouselVisual,
+  .professionalCard .carouselVisual img {
+    height: 430px;
+    min-height: 430px;
+  }
+
+  .professionalCard .carouselVisual img {
+    object-fit: contain;
+  }
+
+  .carouselVisual,
+  .carouselVisual img {
+    height: 100%;
+    min-height: 390px;
+  }
+
+  .carouselVisual {
+    align-items: stretch;
+  }
+
+  .carouselVisual img {
+    object-fit: contain;
+    background: #edf3f7;
+  }
+
+  .carouselContent {
+    justify-content: flex-start;
+    min-width: 0;
+    padding: .9rem 1.05rem .85rem;
+  }
+
+  .carouselContent h2 {
+    min-height: 2.26em;
+    max-height: 2.26em;
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: clamp(1.15rem, 1.55vw, 1.45rem);
+    line-height: 1.13;
+  }
+
+  .carouselDescription {
+    display: none;
+  }
+
+  .carouselMode {
+    margin-bottom: .25rem;
+  }
+
+  .carouselFacts {
+    margin: .25rem 0 .35rem;
+    padding: .35rem 0;
+  }
+
+  .carouselFee {
+    margin-bottom: .35rem;
+  }
+
+  .carouselFee strong {
+    font-size: 1.15rem;
+  }
+
+  .carouselAction {
+    width: 100%;
+    min-height: 42px;
+    padding-block: .55rem;
+  }
+
+  .carouselActions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .carouselActions > :only-child {
+    grid-column: 1 / -1;
+  }
+
+  .courseCarousel :global(.swiper-button-prev),
+  .courseCarousel :global(.swiper-button-next) {
+    margin-top: .75rem;
+  }
 }
 
 .courseCarousel :global(.swiper-button-prev),

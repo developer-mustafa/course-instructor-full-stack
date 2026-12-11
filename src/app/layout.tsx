@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Script from "next/script";
 import { Hind_Siliguri } from "next/font/google";
 import { BookOpen, ArrowUpRight } from "lucide-react";
 import "./globals.css";
@@ -22,12 +23,12 @@ export const metadata: Metadata = {
 export default async function Layout({children}: {children: React.ReactNode}) {
   const footer=await websiteContent("footer");
   return <html lang="en" suppressHydrationWarning className={hindSiliguri.className}><head>
-    <script dangerouslySetInnerHTML={{__html:'try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;var l=localStorage.getItem("language");document.documentElement.lang=l==="bn"?"bn":"en"}catch(e){}'}}/>
+    <Script src="/theme-init.js" strategy="beforeInteractive"/>
   </head><body suppressHydrationWarning>
     <a className="skip" href="#main">Skip to content</a>
     <header className="site-header"><div className="wrap top">
       <Link href="/" className="brand"><span className="brand-icon"><BookOpen size={22}/></span><span>GLOBAL ENGLISH <b>POINT</b></span></Link>
-      <nav aria-label="Main"><Link href="/courses">Courses</Link><Link href="/batches">Batches</Link><Link href="/about">About</Link><Link href="/contact">Contact</Link><Link href="/bn" lang="bn">বাংলা</Link></nav>
+      <nav aria-label="Main"><Link href="/">Home</Link><Link href="/courses">Courses</Link><Link href="/batches">Batches</Link><Link href="/about">About</Link><Link href="/contact">Contact</Link><Link href="/bn" lang="bn">বাংলা</Link></nav>
       <div className="header-actions"><LanguageToggle/><ThemeToggle/><Link href="/login" className="button outline">Sign in <ArrowUpRight size={16}/></Link></div>
     </div></header>
     <main id="main">{children}</main>

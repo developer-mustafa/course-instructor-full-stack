@@ -1,6 +1,6 @@
 import { and, asc, eq, inArray } from "drizzle-orm";
 import { database } from "@/db";
-import { batches, courses, coursePricing, curriculumSections, curriculumTopics, lessons } from "@/db/schema";
+import { batches, courseCategories, courses, coursePricing, curriculumSections, curriculumTopics, lessons } from "@/db/schema";
 
 export async function publicCourses(slug?: string) {
   if (!process.env.DATABASE_URL) return [];
@@ -8,7 +8,11 @@ export async function publicCourses(slug?: string) {
     id: courses.id, title: courses.title, slug: courses.slug, description: courses.description,
     mode: courses.mode, coverUrl:courses.coverUrl, duration: courses.duration, totalMarks: courses.totalMarks,
     totalClasses: courses.totalClasses, amount: coursePricing.amount, installment: coursePricing.installmentAmount,
-  }).from(courses).leftJoin(coursePricing, eq(courses.id, coursePricing.courseId))
+    category: courseCategories.name, categorySlug: courseCategories.slug,
+    discountAmount: courses.discountAmount, offerExpiresAt: courses.offerExpiresAt, whatsappUrl: courses.whatsappUrl,
+  }).from(courses)
+    .innerJoin(courseCategories, eq(courses.categoryId, courseCategories.id))
+    .leftJoin(coursePricing, eq(courses.id, coursePricing.courseId))
     .where(and(eq(courses.status, "PUBLISHED"), slug ? eq(courses.slug, slug) : undefined))
     .orderBy(asc(courses.title)).limit(slug ? 1 : 100);
 }

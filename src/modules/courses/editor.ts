@@ -2,7 +2,7 @@ import { and,count,eq,inArray } from "drizzle-orm";
 import { database } from "@/db";
 import { auditLogs,batches,courses,coursePricing,curriculumSections,curriculumTopics,enrollments,lessons } from "@/db/schema";
 
-type CourseEdit=Pick<typeof courses.$inferInsert,"title"|"slug"|"description"|"duration"|"totalMarks"|"totalClasses"|"capacity"|"deadline"|"coverUrl">;
+type CourseEdit=Pick<typeof courses.$inferInsert,"title"|"slug"|"description"|"duration"|"totalMarks"|"totalClasses"|"capacity"|"deadline"|"coverUrl"|"discountAmount"|"offerExpiresAt"|"whatsappUrl"|"status">;
 type BatchEdit=Pick<typeof batches.$inferInsert,"name"|"code"|"startsOn"|"endsOn"|"capacity"|"location"|"routine"|"admissionOpen">;
 export type CatalogEdit=
   | {kind:"course";id:string;values:CourseEdit;amount:number;installmentAmount:number|null}

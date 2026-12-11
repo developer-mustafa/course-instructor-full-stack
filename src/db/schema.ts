@@ -115,6 +115,9 @@ export const courses = pgTable("courses", {
   capacity: integer("capacity").notNull(),
   deadline: timestamp("deadline", { withTimezone: true }),
   coverUrl: text("cover_url"),
+  discountAmount: integer("discount_amount"),
+  offerExpiresAt: timestamp("offer_expires_at", { withTimezone: true }),
+  whatsappUrl: text("whatsapp_url"),
   ...timestamps(),
 }, (table) => [
   index("courses_category_id_idx").on(table.categoryId),
